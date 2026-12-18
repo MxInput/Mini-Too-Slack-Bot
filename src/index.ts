@@ -15,13 +15,13 @@ const app = new App({
         }
     });
 
-    /*app.event('bot_message', async ({event, client}) => {
+    app.event('message', async ({event, client}) => {
         await client.reactions.add({
                 name: 'yippee',
                 timestamp: event.ts,
                 channel: event.channel
         });
-    });*/
+    });
 
     app.message(':yay:', async ({ message, say }) => {
         if (
