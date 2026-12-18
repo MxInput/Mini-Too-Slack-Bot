@@ -15,6 +15,14 @@ const app = new App({
         }
     });
 
+    /*app.event('bot_message', async ({event, client}) => {
+        await client.reactions.add({
+                name: 'yippee',
+                timestamp: event.ts,
+                channel: event.channel
+        });
+    });*/
+
     app.message(':yay:', async ({ message, say }) => {
         if (
             message.subtype === undefined ||
@@ -26,19 +34,16 @@ const app = new App({
         }
     });
 
-    app.command('/hi', async ({ command, ack, say }) => {
+    app.command('/mini-too-hi', async ({ command, ack, say }) => {
         await ack();
 
         await say(':wave:');
     });
 
-    app.event('member_joined_channel', async ({ event, say, client }) => {{
-            await client.reactions.add({
-                name: 'yippee',
-                timestamp: message.ts,
-                channel: message.channel
-            });
-        }
+    app.command('/mini-too-about', async ({ command, ack, say }) => {
+        await ack();
+
+        await say('I\'m a basic bot made by Mini for Advent!');
     });
 
     await app.start(process.env.PORT || 3000);
