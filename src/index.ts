@@ -26,6 +26,21 @@ const app = new App({
         }
     });
 
+    app.command('/hi', async ({ command, ack, say }) => {
+        await ack();
+
+        await say(':wave:');
+    });
+
+    app.event('member_joined_channel', async ({ event, say, client }) => {{
+            await client.reactions.add({
+                name: 'yippee',
+                timestamp: message.ts,
+                channel: message.channel
+            });
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
