@@ -34,16 +34,16 @@ const app = new App({
         }
     });
 
-    app.command('/mini-too-hi', async ({ command, ack, say }) => {
-        await ack();
-
-        await say(':wave:');
-    });
-
-    app.command('/mini-too-about', async ({ command, ack, say }) => {
-        await ack();
-
-        await say('I\'m a basic bot made by Mini for Advent!');
+    app.message('generate', async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            let num = Math.random() * 100;
+            await say(`num.toString()`);
+        }
     });
 
     await app.start(process.env.PORT || 3000);
