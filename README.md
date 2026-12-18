@@ -4,10 +4,7 @@
   It is a slack bot I made for Advent after following the tutorial.
 
 ### What does it do
-  It welcomes anybody who joins with a message and also reacts to every message with the yippee reaction. 
-  There are two commands to use with it:
-  - \mini-too-hi - the bot sends a reply of a wave emoji
-  - \mini-too-about - the bot talks about its origin
+  It welcomes anybody who joins with a message, replies "Yay" to the yay emoji, and generates a number when "generate" is said and also reacts to every message with the yippee reaction. 
 
 ### Demo (Channel Link)
   https://hackclub.enterprise.slack.com/archives/C0CTMKX9TFD
