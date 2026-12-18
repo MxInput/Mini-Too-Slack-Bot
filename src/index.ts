@@ -42,7 +42,7 @@ const app = new App({
             message.subtype === 'thread_broadcast'
         ) {
             let num = Math.random() * 100;
-            await say(`num.toString()`);
+            await say(num.toString());
         }
     });
 
