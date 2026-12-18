@@ -15,6 +15,17 @@ const app = new App({
         }
     });
 
+    app.message(':yay:', async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`Yay!!!`);
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!');
